@@ -48,7 +48,6 @@ final class CameraEngine: NSObject {
     private func configureSession() {
         session.beginConfiguration()
         session.sessionPreset = .hd1920x1080
-        defer { session.commitConfiguration() }
         do {
             let device = try selectDevice(for: settings.lens)
             let input = try AVCaptureDeviceInput(device: device)
@@ -74,8 +73,12 @@ final class CameraEngine: NSObject {
                 session.addOutput(audioOutput)
                 audioOutput.setSampleBufferDelegate(self, queue: audioQueue)
             }
+            session.commitConfiguration()
             session.startRunning()
-        } catch { fail(error) }
+        } catch {
+            session.commitConfiguration()
+            fail(error)
+        }
     }
 
     private func selectDevice(for lens: LensType) throws -> AVCaptureDevice {
