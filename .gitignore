@@ -1,0 +1,8 @@
+# Generated Graphify knowledge graph
+/graphify-out/
+
+# Xcode and macOS build artifacts
+/build/
+/DerivedData/
+*.xcuserstate
+.DS_Store
